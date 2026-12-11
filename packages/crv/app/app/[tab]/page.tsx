@@ -25,7 +25,7 @@ import VaultDataBox from '--lib/components/VaultDataBox';
 import Vaults from '--lib/components/Vaults';
 import Ticker from '--lib/components/Ticker';
 import {useTab} from '--lib/hooks/useTab';
-import {ENV, LOCKER_TOKEN_NAME, STABLE_TOKEN_VAULT, STABLE_TOKEN_VAULT_NAME, YDAEMON} from '@/constants';
+import {ENV, LOCKER_TOKEN_NAME, STABLE_TOKEN_VAULT, STABLE_TOKEN_VAULT_NAME} from '@/constants';
 
 import {useState, useEffect} from 'react';
 import {erc20Abi} from 'viem';
@@ -128,12 +128,10 @@ export default function Home() {
 					onClickLaunch={account.address ? openAccountModal : openConnectModal}
 				/>
 				<Ticker
-					yDaemon={YDAEMON}
 					env={ENV}
 				/>
 				<section className="mt-32 md:mt-[5vh] sm:mx-4 lg:mx-0">
 					<ExperienceToggle
-						yDaemon={YDAEMON}
 						env={ENV}
 					/>
 
@@ -144,13 +142,11 @@ export default function Home() {
 
 						{leftActive ? (
 							<YbsDataBox
-								yDaemon={YDAEMON}
 								env={ENV}
 								className="lg:w-[408px] bg-primary flex flex-col gap-2 p-10 lg:rounded-br-lg lg:rounded-tr-lg"
 							/>
 						) : (
 							<VaultDataBox
-								yDaemon={YDAEMON}
 								env={ENV}
 								className="lg:w-[408px] bg-primary flex flex-col gap-2 p-10 lg:rounded-br-lg lg:rounded-tr-lg"
 							/>
@@ -175,7 +171,7 @@ export default function Home() {
 
 function TabContent(props: {leftActive: boolean}) {
 	const tab = useTab();
-	const {data, refetch} = useData(YDAEMON, ENV);
+	const {data, refetch} = useData(ENV);
 
 	return (
 		<div className="flex flex-col">
@@ -246,7 +242,6 @@ function TabContent(props: {leftActive: boolean}) {
 						<div className="flex flex-col p-4 md:p-8 w-full md:w-1/2">
 							<span className="font-thin pb-1 text-md">Stake yCRV</span>
 							<Stake
-								yDaemon={YDAEMON}
 								env={ENV}
 							/>
 						</div>
@@ -272,7 +267,6 @@ function TabContent(props: {leftActive: boolean}) {
 						<div className="flex flex-col p-4 md:p-8 w-full md:w-1/2">
 							<span className="font-thin pb-1 text-md">Unstake yCRV</span>
 							<Unstake
-								yDaemon={YDAEMON}
 								env={ENV}
 							/>
 						</div>
@@ -309,7 +303,6 @@ function TabContent(props: {leftActive: boolean}) {
 							</span>
 							<div>
 								<ClaimAll
-									yDaemon={YDAEMON}
 									env={ENV}
 								/>
 							</div>
@@ -388,7 +381,6 @@ function TabContent(props: {leftActive: boolean}) {
 						<div className="flex flex-col p-4 md:p-8 w-full md:w-2/3">
 							<span className="font-thin pb-1 text-md">Deposit</span>
 							<Deposit
-								yDaemon={YDAEMON}
 								env={ENV}
 							/>
 							<span className="mt-4 font-thin opacity-70">
@@ -404,7 +396,6 @@ function TabContent(props: {leftActive: boolean}) {
 						<div className="flex flex-col p-4 md:p-8 w-full md:w-2/3">
 							<span className="font-thin pb-1 text-md">Withdraw</span>
 							<Withdraw
-								yDaemon={YDAEMON}
 								env={ENV}
 							/>
 							<span className="mt-4 font-thin opacity-70">

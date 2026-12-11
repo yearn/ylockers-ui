@@ -31,8 +31,7 @@ import {
 	LOCKER_TOKEN_NAME,
 	STABLE_TOKEN_NAME,
 	STABLE_TOKEN_VAULT,
-	STABLE_TOKEN_VAULT_NAME,
-	YDAEMON
+	STABLE_TOKEN_VAULT_NAME
 } from '@/constants';
 import Zap from '@/components/Zap';
 import MigrationBanner from '@/components/MigrationBanner';
@@ -62,13 +61,11 @@ export default function Home() {
 					onClickLaunch={account.address ? openAccountModal : openConnectModal}
 				/>
 				<Ticker
-					yDaemon={YDAEMON}
 					env={ENV}
 				/>
 				<section className="mt-32 md:mt-[5vh] mx-4 lg:mx-0 space-y-5">
 					<MigrationBanner />
 					<ExperienceToggle
-						yDaemon={YDAEMON}
 						env={ENV}
 					/>
 					<div className="flex flex-col lg:flex-row justify-center ">
@@ -80,13 +77,11 @@ export default function Home() {
 
 						{leftActive ? (
 							<YbsDataBox
-								yDaemon={YDAEMON}
 								env={ENV}
 								className="lg:w-[408px] bg-primary flex flex-col gap-2 p-10 lg:rounded-br-lg lg:rounded-tr-lg"
 							/>
 						) : (
 							<VaultDataBox
-								yDaemon={YDAEMON}
 								env={ENV}
 								className="lg:w-[408px] bg-primary flex flex-col gap-2 p-10 lg:rounded-br-lg lg:rounded-tr-lg"
 							/>
@@ -100,7 +95,7 @@ export default function Home() {
 
 function TabContent(props: {leftActive: boolean}) {
 	const tab = useTab();
-	const {data, refetch} = useData(YDAEMON, ENV);
+	const {data, refetch} = useData(ENV);
 
 	return (
 		<div className="flex flex-col">
@@ -171,7 +166,6 @@ function TabContent(props: {leftActive: boolean}) {
 						<div className="flex flex-col p-4 md:p-8 w-full md:w-1/2">
 							<span className="font-thin pb-1 text-md">Stake {LOCKER_TOKEN_NAME}</span>
 							<Stake
-								yDaemon={YDAEMON}
 								env={ENV}
 							/>
 						</div>
@@ -199,7 +193,6 @@ function TabContent(props: {leftActive: boolean}) {
 						<div className="flex flex-col p-4 md:p-8 w-full md:w-1/2">
 							<span className="font-thin pb-1 text-md">Unstake {LOCKER_TOKEN_NAME}</span>
 							<Unstake
-								yDaemon={YDAEMON}
 								env={ENV}
 							/>
 						</div>
@@ -236,7 +229,6 @@ function TabContent(props: {leftActive: boolean}) {
 							</span>
 							<div>
 								<ClaimAll
-									yDaemon={YDAEMON}
 									env={ENV}
 								/>
 							</div>
@@ -311,7 +303,6 @@ function TabContent(props: {leftActive: boolean}) {
 						<div className="flex flex-col p-4 md:p-8 w-full md:w-2/3">
 							<span className="font-thin pb-1 text-md">Deposit</span>
 							<Deposit
-								yDaemon={YDAEMON}
 								env={ENV}
 							/>
 							<span className="mt-4 font-thin opacity-70">
@@ -327,7 +318,6 @@ function TabContent(props: {leftActive: boolean}) {
 						<div className="flex flex-col p-4 md:p-8 w-full md:w-2/3">
 							<span className="font-thin pb-1 text-md">Withdraw</span>
 							<Withdraw
-								yDaemon={YDAEMON}
 								env={ENV}
 							/>
 							<span className="mt-4 font-thin opacity-70">

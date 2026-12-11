@@ -29,10 +29,10 @@ const useStrategyOracleApr = (env: TYbEnv) => {
 	});
 };
 
-export function useVaultApy(yDaemon: string, env: TYbEnv) {
-	const {data} = useData(yDaemon, env);
+export function useVaultApy(env: TYbEnv) {
+	const {data} = useData(env);
 	const hasOracleRegistry = !!env?.oracleRegistry;
-	const {data: vault} = useVault(yDaemon, hasOracleRegistry ? undefined : env.lockerTokenVault);
+	const {data: vault} = useVault(hasOracleRegistry ? undefined : env.lockerTokenVault);
 	const {data: strategyOracleApr} = useStrategyOracleApr(env);
 
 	const result = useMemo(() => {

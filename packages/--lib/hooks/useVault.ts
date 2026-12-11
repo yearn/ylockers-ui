@@ -8,7 +8,7 @@ export function getForwardApr(vault: any): number {
 	return performance?.estimated?.apr ?? performance?.oracle?.netAPR ?? performance?.historical?.net ?? 0;
 }
 
-export default function useVault(_yDaemon: string, vault?: `0x${string}`) {
+export default function useVault(vault?: `0x${string}`) {
 	const request = vault ? `${KONG_REST_API}/snapshot/1/${vault}` : null;
 
 	const {data, isLoading, isValidating, error, mutate} = useSWR(

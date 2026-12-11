@@ -34,11 +34,11 @@ function GreatSuccess({hash}: {hash: `0x${string}`}) {
 	);
 }
 
-export default function ClaimAll({yDaemon, className, env}: {yDaemon: string; className?: string; env: TEnv}) {
+export default function ClaimAll({className, env}: {className?: string; env: TEnv}) {
 	const {openConnectModal} = useConnectModal();
 	const {isConnected, chainId, address} = useAccount();
 	const {switchChain} = useSwitchChain();
-	const {data, refetch} = useData(yDaemon, env);
+	const {data, refetch} = useData(env);
 	const hasClaims = useMemo(() => data.rewards.claimable > 0n, [data]);
 	const disabled = useMemo(() => isConnected && chainId === 1 && !hasClaims, [isConnected, chainId, hasClaims]);
 	const [success, setSuccess] = useState(false);

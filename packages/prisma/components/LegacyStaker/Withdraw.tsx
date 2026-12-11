@@ -1,7 +1,7 @@
 'use client';
 
 import {JustExecute} from '--lib/components/InputExecute';
-import {ENV, YDAEMON} from '@/constants';
+import {ENV} from '@/constants';
 import abi from './abi';
 import {hasLegacyStaker, LEGACY_STAKER, useBalance} from './useBalance';
 
@@ -11,7 +11,6 @@ export default function Withdraw({className}: {className?: string}) {
 	return (
 		<JustExecute
 			className={className}
-			yDaemon={YDAEMON}
 			env={ENV}
 			task={{
 				verb: 'withdraw',

@@ -5,12 +5,11 @@ import InputExecute from '--lib/components/InputExecute';
 import abis from '../abis';
 import {TEnv} from '../tools/envType';
 
-export default function Unstake({yDaemon, env, className}: {yDaemon: string; env: TEnv; className?: string}) {
-	const {data} = useData(yDaemon, env);
+export default function Unstake({env, className}: {env: TEnv; className?: string}) {
+	const {data} = useData(env);
 	return (
 		<InputExecute
 			className={className}
-			yDaemon={yDaemon}
 			env={env}
 			task={{
 				verb: 'unstake',

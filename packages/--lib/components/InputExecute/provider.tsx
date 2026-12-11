@@ -109,18 +109,8 @@ export const context = createContext<Context>(
 
 export const useProvider = () => useContext(context);
 
-export default function Provider({
-	task,
-	children,
-	yDaemon,
-	env
-}: {
-	task: Task;
-	children: ReactNode;
-	yDaemon: string;
-	env: TEnv;
-}) {
-	const {refetch} = useData(yDaemon, env);
+export default function Provider({task, children, env}: {task: Task; children: ReactNode; env: TEnv}) {
+	const {refetch} = useData(env);
 	const [amount, setAmount] = useState<bigint | undefined>(undefined);
 	const [amountApproved, setAmountApproved] = useState(0n);
 	const [amountExecuted, setAmountExecuted] = useState(0n);

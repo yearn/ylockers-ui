@@ -7,7 +7,7 @@ import useVault, {getForwardApr} from '--lib/hooks/useVault';
 import {useVaultApy} from '--lib/hooks/useVaultApy';
 import {priced} from '--lib/tools/bmath';
 import {fPercent, fTokens, fUSD} from '--lib/tools/format';
-import {ENV, LP_YYB, YDAEMON} from '@/constants';
+import {ENV, LP_YYB} from '@/constants';
 import {useCallback, useMemo} from 'react';
 import {formatUnits} from 'viem';
 import useBalances from './hooks/useBalances';
@@ -31,9 +31,9 @@ function Balance({token}: {token: Token}) {
 }
 
 function Apr({token}: {token: Token}) {
-	const {data} = useData(YDAEMON, ENV);
-	const vaultApy = useVaultApy(YDAEMON, ENV);
-	const {data: lpVault} = useVault(YDAEMON, LP_YYB);
+	const {data} = useData(ENV);
+	const vaultApy = useVaultApy(ENV);
+	const {data: lpVault} = useVault(LP_YYB);
 
 	const apr = useMemo(() => {
 		if (token.symbol === 'YBS') return parseFloat(formatUnits(data.utilities.globalMinMaxProjectedApr?.min, 18));

@@ -7,7 +7,7 @@ import {useConnectModal, useAccountModal} from '--lib/hooks/rainbowkit';
 import {useAccount} from 'wagmi';
 import {fAddress} from '--lib/tools/format';
 import Ticker from '--lib/components/Ticker';
-import {YDAEMON, ENV} from '@/constants';
+import {ENV} from '@/constants';
 import {useMigrateNft} from '@/components/MigrateNft/hooks';
 import {useMemo} from 'react';
 import {formatUnits} from 'viem';
@@ -33,10 +33,7 @@ export default function MigratePage() {
 					launchText={address ? `${fAddress(address)}` : 'Connect Wallet'}
 					onClickLaunch={address ? openAccountModal : openConnectModal}
 				/>
-				<Ticker
-					yDaemon={YDAEMON}
-					env={ENV}
-				/>
+				<Ticker env={ENV} />
 				<section className="mt-32 md:mt-[5vh] mx-4 lg:mx-0">
 					<div className="bg-deeper-primary rounded-lg">
 						<div className="p-8">

@@ -59,7 +59,6 @@ export const LOCKER_TOKEN_VAULT = YVY_YB;
 export const STABLE_TOKEN = STABLE_TOKEN_VAULT;
 
 export const SMOL_ASSETS_URL = 'https://assets.smold.app/api';
-export const YDAEMON = 'https://ydaemon.yearn.fi';
 
 export const ENV: TYbEnv = {
 	oracleRegistry: ORACLE_REGISTRY,

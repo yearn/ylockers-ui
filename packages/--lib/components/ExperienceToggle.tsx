@@ -7,7 +7,7 @@ import {useMemo} from 'react';
 import {formatUnits} from 'viem';
 import {TEnv} from '../tools/envType';
 
-export default function ExperienceToggle({yDaemon, env}: {yDaemon: string; env: TEnv}) {
+export default function ExperienceToggle({env}: {env: TEnv}) {
 	const tab = useTab();
 	const leftActive =
 		tab === 'stake' ||
@@ -21,7 +21,7 @@ export default function ExperienceToggle({yDaemon, env}: {yDaemon: string; env: 
 	const isYb = env.baseTokenName === 'YB';
 	const emojiPercentage = isYb ? '💎✨%' : '🌈✨%';
 
-	const {data} = useData(yDaemon, env);
+	const {data} = useData(env);
 	const stakerApr = useMemo(() => {
 		const result = data.utilities.globalMinMaxActiveApr.max || data.utilities.globalMinMaxProjectedApr.max;
 		if (result === 0n)
@@ -29,7 +29,7 @@ export default function ExperienceToggle({yDaemon, env}: {yDaemon: string; env: 
 		return <span className="font-mono">{fPercent(parseFloat(formatUnits(result, 18)))}</span>;
 	}, [data]);
 
-	const _vaultApy = useVaultApy(yDaemon, env);
+	const _vaultApy = useVaultApy(env);
 	const vaultApy = useMemo(() => {
 		if (_vaultApy === 0)
 			return <span title="APR will show when migration period ends after first week.">{emojiPercentage}</span>;

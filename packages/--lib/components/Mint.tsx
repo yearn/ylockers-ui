@@ -5,14 +5,13 @@ import InputExecute from '../components/InputExecute';
 import abis from '../abis';
 import {TEnv} from '../tools/envType';
 
-export default function Mint({yDaemon, env, className}: {yDaemon: string; env: TEnv; className?: string}) {
-	const {data} = useData(yDaemon, env);
+export default function Mint({env, className}: {env: TEnv; className?: string}) {
+	const {data} = useData(env);
 	const isYb = env.baseTokenName === 'YB';
 
 	return (
 		<InputExecute
 			className={className}
-			yDaemon={yDaemon}
 			env={env}
 			task={{
 				verb: 'mint',
