@@ -17,7 +17,6 @@ import {
 	STABLE_TOKEN_NAME,
 	STABLE_TOKEN_VAULT,
 	STABLE_TOKEN_VAULT_NAME,
-	YDAEMON,
 	ENV
 } from '@/constants';
 import {useState} from 'react';
@@ -85,10 +84,7 @@ export default function Home() {
 				items={headerItems}
 				selected="About"
 			/>
-			<Ticker
-				yDaemon={YDAEMON}
-				env={ENV}
-			/>
+			<Ticker env={ENV} />
 			<section className="xl:w-[1200px] px-8 xl:p-0 z-10">
 				<div className="w-full">
 					<div className="relative mx-auto mb-0 flex w-full flex-col bg-neutral-0">

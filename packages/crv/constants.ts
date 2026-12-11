@@ -17,7 +17,6 @@ export const BOOSTED_STAKER = '0xE9A115b77A1057C918F997c32663FdcE24FB873f';
 export const BOOSTED_STAKER_UTILITIES = '0x499099832153c7D3Cd88F9B8B5d6cA59FaC505c3';
 export const Y_LOCKER_DROPS = '0xfF9eCd7e63c7d0a3b1401f86f65B15488C2C46c8';
 export const SMOL_ASSETS_URL = 'https://assets.smold.app/api';
-export const YDAEMON = 'https://ydaemon.yearn.fi';
 
 export const ENV: TCrvEnv = {
 	exitPool: EXIT_POOL,

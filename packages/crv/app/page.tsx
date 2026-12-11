@@ -10,10 +10,10 @@ import bmath from '--lib/tools/bmath';
 import Background from '../components/Background';
 import Ticker from '--lib/components/Ticker';
 import {TEnv} from '--lib/tools/envType';
-import {ENV, YDAEMON} from '@/constants';
+import {ENV} from '@/constants';
 
 export default function Home() {
-	const {data} = useData(YDAEMON, ENV);
+	const {data} = useData(ENV);
 
 	return (
 		<main className="flex flex-col items-center min-h-screen text-white">
@@ -22,10 +22,7 @@ export default function Home() {
 				items={headerItems}
 				selected="Home"
 			/>
-			<Ticker
-				yDaemon={YDAEMON}
-				env={ENV}
-			/>
+			<Ticker env={ENV} />
 			<section className="px-8 xl:px-0 xl:w-[1200px] mt-[15vh] md:mt-[27vh] z-10">
 				<div className="w-full px-12 md:px-0">
 					<h1 className="text-6xl font-bold">

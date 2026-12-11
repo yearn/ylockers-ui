@@ -101,7 +101,7 @@ type MarkedUpMulticall = {
 	optional?: boolean;
 };
 
-export default function useData(_yDaemon: string, env: TEnv) {
+export default function useData(env: TEnv) {
 	const account = useAccount();
 
 	const {

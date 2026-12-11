@@ -28,7 +28,7 @@ function Price({
 	);
 }
 
-export default function Ticker({ env }: { yDaemon: string; env: TEnv }) {
+export default function Ticker({ env }: { env: TEnv }) {
 	const { data: prices } = usePrices(env, [env.baseToken, env.lockerToken]);
 	const peg = usePeg(env);
 

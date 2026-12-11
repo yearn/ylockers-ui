@@ -7,11 +7,11 @@ import {fPercent} from '--lib/tools/format';
 import Background from '../components/Background';
 import Ticker from '--lib/components/Ticker';
 import {useVaultApy} from '--lib/hooks/useVaultApy';
-import {BASE_TOKEN_NAME, ENV, LOCKER_TOKEN_NAME, STABLE_TOKEN_NAME, YDAEMON} from '@/constants';
+import {BASE_TOKEN_NAME, ENV, LOCKER_TOKEN_NAME, STABLE_TOKEN_NAME} from '@/constants';
 import Image from 'next/image';
 
 export default function Home() {
-	const vaultApy = useVaultApy(YDAEMON, ENV);
+	const vaultApy = useVaultApy(ENV);
 
 	return (
 		<main className="flex flex-col items-center min-h-screen text-white">
@@ -20,10 +20,7 @@ export default function Home() {
 				items={headerItems}
 				selected="Home"
 			/>
-			<Ticker
-				yDaemon={YDAEMON}
-				env={ENV}
-			/>
+			<Ticker env={ENV} />
 			<section className="px-8 xl:px-0 xl:w-[1200px] mt-[15vh] md:mt-[27vh] z-10">
 				<div className="w-full px-12 md:px-0">
 					<h1 className="text-6xl font-bold flex flex-col space-y-4">

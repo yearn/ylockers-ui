@@ -15,7 +15,6 @@ export const STABLE_TOKEN = '0x4591dbff62656e7859afe5e45f6f47d3669fbb28';
 export const EXIT_POOL = '0x69833361991ed76f9e8dbbcdf9ea1520febfb4a7';
 export const BASE_TOKEN = '0xdA47862a83dac0c112BA89c6abC2159b95afd71C';
 export const SMOL_ASSETS_URL = 'https://assets.smold.app/api';
-export const YDAEMON = 'https://ydaemon.yearn.fi';
 
 export const ENV: TEnv = {
 	exitPool: EXIT_POOL,

@@ -220,21 +220,10 @@ function Provided({className, noInput = false}: {className?: string; noInput?: b
 	);
 }
 
-export function JustExecute({
-	task,
-	className,
-	yDaemon,
-	env
-}: {
-	task: Task;
-	className?: string;
-	yDaemon: string;
-	env: TEnv;
-}) {
+export function JustExecute({task, className, env}: {task: Task; className?: string; env: TEnv}) {
 	return (
 		<Provider
 			task={task}
-			yDaemon={yDaemon}
 			env={env}>
 			<Provided
 				noInput
@@ -244,21 +233,10 @@ export function JustExecute({
 	);
 }
 
-export default function InputExecute({
-	task,
-	className,
-	yDaemon,
-	env
-}: {
-	task: Task;
-	className?: string;
-	yDaemon: string;
-	env: TEnv;
-}) {
+export default function InputExecute({task, className, env}: {task: Task; className?: string; env: TEnv}) {
 	return (
 		<Provider
 			task={task}
-			yDaemon={yDaemon}
 			env={env}>
 			<Provided className={className} />
 		</Provider>

@@ -16,8 +16,8 @@ const formatAprRangeValue = (value: bigint) => {
 	return fPercent(apr, decimals);
 };
 
-export default function YbsDataBox({yDaemon, env, className}: {yDaemon: string; env: TEnv; className?: string}) {
-	const {data} = useData(yDaemon, env);
+export default function YbsDataBox({env, className}: {env: TEnv; className?: string}) {
+	const {data} = useData(env);
 	const isYb = env.baseTokenName === 'YB';
 	const emojiPercentage = isYb ? '💎✨%' : '🌈✨%';
 

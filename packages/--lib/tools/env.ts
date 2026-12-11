@@ -31,7 +31,6 @@ const EnvSchema = z.object({
 	EXIT_POOL: EvmAddressSchema,
 	USE_UTILITY_VAULT_APR: z.boolean(),
 
-	YDAEMON: z.string(),
 	SMOL_ASSETS_URL: z.string(),
 
 	DEV: z.boolean()
@@ -60,7 +59,6 @@ const result = EnvSchema.safeParse({
 	EXIT_POOL: process.env.NEXT_PUBLIC_EXIT_POOL,
 	USE_UTILITY_VAULT_APR: process.env.NEXT_PUBLIC_USE_UTILITY_VAULT_APR === 'true',
 
-	YDAEMON: process.env.NEXT_PUBLIC_YDAEMON,
 	SMOL_ASSETS_URL: process.env.NEXT_PUBLIC_SMOL_ASSETS_URL,
 
 	DEV: !process.env.NODE_ENV || process.env.NODE_ENV === 'development'
